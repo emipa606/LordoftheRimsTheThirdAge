@@ -9,7 +9,7 @@ public class CompProperties_FireOverlayRotatable : CompProperties
     public readonly DependencyType dependency = DependencyType.None;
     public readonly int ticks = 60;
 
-    public Vector2 fireSize = new Vector2(1f, 1f);
+    public Vector2 fireSize = new(1f, 1f);
     public Vector3 offset_east;
     public Vector3 offset_north;
     public Vector3 offset_south;

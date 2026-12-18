@@ -78,59 +78,54 @@ public static class OnStartup
         var defsToAdd = new HashSet<ThingDef>();
         foreach (var td in DefDatabase<ThingDef>.AllDefs.Where(t => t.IsMeat))
         {
-            //Log.Message($"Starting with meattype {td.defName}");
             if (!td.HasComp(typeof(CompRottable)))
             {
-                //Log.Message($"Skipping {td.defName} as it's not rottable");
                 continue;
             }
 
             var d = new ThingDef
             {
-                resourceReadoutPriority = td.resourceReadoutPriority, //ResourceCountPriority.Middle;
-                category = td.category, // ThingCategory.Item;
-                thingClass = td.thingClass, // typeof(ThingWithComps);
+                resourceReadoutPriority = td.resourceReadoutPriority,
+                category = td.category,
+                thingClass = td.thingClass,
                 graphicData = new GraphicData
                 {
-                    graphicClass = td.graphicData.graphicClass // typeof(Graphic_Single);
+                    graphicClass = td.graphicData.graphicClass
                 },
-                useHitPoints = td.useHitPoints, // true;
-                selectable = td.selectable // true;
+                useHitPoints = td.useHitPoints,
+                selectable = td.selectable
             };
-            //d.SetStatBaseValue(StatDefOf.MaxHitPoints, 115f);
             d.SetStatBaseValue(StatDefOf.MaxHitPoints, td.GetStatValueAbstract(StatDefOf.MaxHitPoints) * 1.15f);
-            d.altitudeLayer = td.altitudeLayer; // AltitudeLayer.Item;
-            d.stackLimit = td.stackLimit; // 75;
+            d.altitudeLayer = td.altitudeLayer;
+            d.stackLimit = td.stackLimit;
             d.comps.Add(new CompProperties_Forbiddable());
             var rotProps = new CompProperties_Rottable
             {
-                daysToRotStart = td.GetCompProperties<CompProperties_Rottable>().daysToRotStart, // 2f;
-                rotDestroys = td.GetCompProperties<CompProperties_Rottable>().rotDestroys // true;
+                daysToRotStart = td.GetCompProperties<CompProperties_Rottable>().daysToRotStart,
+                rotDestroys = td.GetCompProperties<CompProperties_Rottable>().rotDestroys
             };
             d.comps.Add(rotProps);
-            d.tickerType = td.tickerType; // TickerType.Rare;
-            d.SetStatBaseValue(StatDefOf.Beauty, td.GetStatValueAbstract(StatDefOf.Beauty)); // -20f
-            d.alwaysHaulable = td.alwaysHaulable; // true;
-            d.rotatable = td.rotatable; // false;
-            d.pathCost = td.pathCost; // 15;
-            d.drawGUIOverlay = td.drawGUIOverlay; // true;
-            d.socialPropernessMatters = td.socialPropernessMatters; // true;
+            d.tickerType = td.tickerType;
+            d.SetStatBaseValue(StatDefOf.Beauty, td.GetStatValueAbstract(StatDefOf.Beauty));
+            d.alwaysHaulable = td.alwaysHaulable;
+            d.rotatable = td.rotatable;
+            d.pathCost = td.pathCost;
+            d.drawGUIOverlay = td.drawGUIOverlay;
+            d.socialPropernessMatters = td.socialPropernessMatters;
 
-            d.modContentPack = td.modContentPack; // +
+            d.modContentPack = td.modContentPack;
 
-            d.category = td.category; // ThingCategory.Item;
+            d.category = td.category;
             d.description = td.description;
-            d.useHitPoints = td.useHitPoints; // true;
+            d.useHitPoints = td.useHitPoints;
             d.SetStatBaseValue(StatDefOf.MaxHitPoints,
-                td.GetStatValueAbstract(StatDefOf.MaxHitPoints) * 1.15f); // 65f
+                td.GetStatValueAbstract(StatDefOf.MaxHitPoints) * 1.15f);
             d.SetStatBaseValue(StatDefOf.DeteriorationRate,
-                td.GetStatValueAbstract(StatDefOf.DeteriorationRate) * 0.5f); // 3f
-            d.SetStatBaseValue(StatDefOf.Mass, td.GetStatValueAbstract(StatDefOf.Mass)); // 0.025f
-            d.SetStatBaseValue(StatDefOf.Flammability, td.GetStatValueAbstract(StatDefOf.Flammability)); // 0.5f
+                td.GetStatValueAbstract(StatDefOf.DeteriorationRate) * 0.5f);
+            d.SetStatBaseValue(StatDefOf.Mass, td.GetStatValueAbstract(StatDefOf.Mass));
+            d.SetStatBaseValue(StatDefOf.Flammability, td.GetStatValueAbstract(StatDefOf.Flammability));
             d.SetStatBaseValue(StatDefOf.Nutrition, td.GetStatValueAbstract(StatDefOf.Nutrition) * 1.6f);
-            //d.ingestible.nutrition = td.ingestible.nutrition + 0.03f;
             d.SetStatBaseValue(StatDefOf.FoodPoisonChanceFixedHuman, 0.02f);
-            //d.comps.Add(new CompProperties_FoodPoisonable());
             d.BaseMarketValue = td.BaseMarketValue;
             d.thingCategories ??= [];
 
@@ -139,8 +134,6 @@ public static class OnStartup
             {
                 parent = d, foodType = td.ingestible.foodType, preferability = td.ingestible.preferability
             };
-            // FoodTypeFlags.Meat;
-            // FoodPreferability.RawBad;
             DirectXmlCrossRefLoader.RegisterObjectWantsCrossRef(d.ingestible, "tasteThought",
                 ThoughtDefOf.AteRawFood.defName);
             d.ingestible.ingestEffect = td.ingestible.ingestEffect;
@@ -150,7 +143,6 @@ public static class OnStartup
 
             d.graphicData.texPath = td.graphicData.texPath;
             d.graphicData.color = td.graphicData.color;
-            //d.thingCategories.Add(TTADefOf.LotR_MeatRawSalted);
             d.defName = $"{td.defName}Salted";
             d.label = "TTA_SaltedLabel".Translate(td.label);
             d.ingestible.sourceDef = td.ingestible.sourceDef;
@@ -191,8 +183,6 @@ public static class OnStartup
                      (t?.recipeMaker?.recipeUsers?.Contains(ThingDef.Named("FueledSmithy")) ?? false) ||
                      (t?.recipeMaker?.recipeUsers?.Contains(ThingDef.Named("TableMachining")) ?? false)))
         {
-            //td.recipeMaker.recipeUsers.RemoveAll(x => x.defName == "TableMachining" ||
-            //                                          x.defName == "FueledSmithy");
             td.recipeMaker.recipeUsers.Add(ThingDef.Named("LotR_TableSmithy"));
             movedDefs++;
         }
@@ -201,8 +191,6 @@ public static class OnStartup
                      (d.recipeUsers?.Contains(ThingDef.Named("TableMachining")) ?? false) ||
                      (d.recipeUsers?.Contains(ThingDef.Named("FueledSmithy")) ?? false)))
         {
-            //rd.recipeUsers.RemoveAll(x => x.defName == "TableMachining" ||
-            //                                          x.defName == "FueledSmithy");
             rd.recipeUsers.Add(ThingDef.Named("LotR_TableSmithy"));
             movedDefs++;
         }
@@ -233,17 +221,14 @@ public static class OnStartup
         foreach (var thing in things)
         {
             var tags = thing.tradeTags.ToArray();
-            foreach (var tag in tags)
+            foreach (var tag in tags.Where(tag => tag.StartsWith("CE_AutoEnableCrafting_")))
             {
-                if (tag.StartsWith("CE_AutoEnableCrafting_"))
-                {
-                    thing.tradeTags.Remove(tag);
-                }
+                thing.tradeTags.Remove(tag);
             }
         }
 
         var enumerable = new List<Def> { DefDatabase<ResearchTabDef>.GetNamed("CE_Turrets") };
-        var rm = Traverse.Create(typeof(DefDatabase<ResearchTabDef>)).Method("Remove", enumerable.First());
+        var rm = Traverse.Create(typeof(DefDatabase<ResearchTabDef>)).Method("Remove", enumerable[0]);
         foreach (var def in enumerable)
         {
             rm.GetValue(def);

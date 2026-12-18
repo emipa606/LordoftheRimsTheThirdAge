@@ -6,11 +6,11 @@ namespace TheThirdAge;
 
 public class GenStep_ScatterShrinesMedieval : GenStep_ScatterRuinsSimple
 {
-    private static readonly IntRange ShrinesCountX = new IntRange(1, 4);
+    private static readonly IntRange ShrinesCountX = new(1, 4);
 
-    private static readonly IntRange ShrinesCountZ = new IntRange(1, 4);
+    private static readonly IntRange ShrinesCountZ = new(1, 4);
 
-    private static readonly IntRange ExtraHeightRange = new IntRange(0, 8);
+    private static readonly IntRange ExtraHeightRange = new(0, 8);
 
     protected override bool CanScatterAt(IntVec3 c, Map map)
     {
@@ -23,7 +23,7 @@ public class GenStep_ScatterShrinesMedieval : GenStep_ScatterRuinsSimple
         return edifice != null && edifice.def.building.isNaturalRock;
     }
 
-    protected override void ScatterAt(IntVec3 loc, Map map, GenStepParams parms, int stackCount = 1)
+    protected override void ScatterAt(IntVec3 c, Map map, GenStepParams parms, int stackCount = 1)
     {
         var randomInRange = ShrinesCountX.RandomInRange;
         var randomInRange2 = ShrinesCountZ.RandomInRange;
@@ -33,16 +33,16 @@ public class GenStep_ScatterShrinesMedieval : GenStep_ScatterRuinsSimple
         var num3 = (randomInRange2 * standardAncientShrineSize.z) + (randomInRange2 - 1);
         var num4 = num2 + 2;
         var num5 = num3 + 2 + randomInRange3;
-        var rect = new CellRect(loc.x, loc.z, num4, num5);
+        var rect = new CellRect(c.x, c.z, num4, num5);
         rect.ClipInsideMap(map);
         if (rect.Width != num4 || rect.Height != num5)
         {
             return;
         }
 
-        foreach (var c in rect.Cells)
+        foreach (var intVec3 in rect.Cells)
         {
-            var list = map.thingGrid.ThingsListAt(c);
+            var list = map.thingGrid.ThingsListAt(intVec3);
             foreach (var thing in list)
             {
                 if (thing.def == ThingDefOf.AncientCryptosleepCasket)
@@ -67,13 +67,13 @@ public class GenStep_ScatterShrinesMedieval : GenStep_ScatterRuinsSimple
                 var result = false;
                 foreach (var b in entity.OccupiedRect.AdjacentCells)
                 {
-                    var c2 = cell + b;
-                    if (!c2.InBounds(map))
+                    var cell2 = cell + b;
+                    if (!cell2.InBounds(map))
                     {
                         continue;
                     }
 
-                    var edifice = c2.GetEdifice(map);
+                    var edifice = cell2.GetEdifice(map);
                     if (edifice != null && edifice.def.building.isNaturalRock)
                     {
                         continue;

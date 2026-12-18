@@ -7,4 +7,24 @@
   </Configurations>
   <Project Path="CEPatch/CEPatch.csproj" />
   <Project Path="RemoveModernStuff/RemoveModernStuff.csproj" />
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/TheThirdAge_Keys.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/">
+    <File Path="../1.7/Defs/LotR_Buildings_Base.xml" />
+    <File Path="../1.7/Defs/LotR_Cram.xml" />
+    <File Path="../1.7/Defs/LotR_Iron.xml" />
+    <File Path="../1.7/Defs/LotR_Lighting.xml" />
+    <File Path="../1.7/Defs/LotR_Pantry.xml" />
+    <File Path="../1.7/Defs/LotR_PawnKindDefs.xml" />
+    <File Path="../1.7/Defs/LotR_Scenario.xml" />
+    <File Path="../1.7/Defs/LotR_Smithy.xml" />
+    <File Path="../1.7/Defs/LotRTTA_Backstories.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/owlchemist.simplefxsmoke.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
 </Solution>

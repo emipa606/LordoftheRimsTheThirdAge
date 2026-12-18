@@ -14,7 +14,6 @@ public class GraphicRotatable : Graphic_Collection
         if (autoRotate != AutoRotate.None)
         {
             this.autoRotate = autoRotate;
-            //ProcessAutoRotate();
         }
     }
 

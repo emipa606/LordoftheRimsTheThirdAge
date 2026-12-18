@@ -22,37 +22,26 @@ public static class RemoveModernStuffHarmony
         }
 
         var harmony = new Harmony("rimworld.removemodernstuff");
-        //Log.Message("IsTravelingInTransportPodWorldObject");
         harmony.Patch(AccessTools.Method(typeof(PawnUtility), nameof(PawnUtility.IsTravelingInTransportPodWorldObject)),
             new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(IsTravelingInTransportPodWorldObject)));
 
 
         //Changes the starting date of RimWorld.
-        //Log.Message("StartingYear");
         harmony.Patch(AccessTools.Property(typeof(TickManager), nameof(TickManager.StartingYear)).GetGetMethod(), null,
             new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(StartingYear_PostFix)));
-        //Log.Message("Year");
         harmony.Patch(AccessTools.Method(typeof(GenDate), nameof(GenDate.Year)), null,
             new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(Year_PostFix)));
 
         //Replaces date string to include 'The Third Age'
-        //Log.Message("DateFullStringAt");
         harmony.Patch(AccessTools.Method(typeof(GenDate), nameof(GenDate.DateFullStringAt)), null,
             new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(DateFullStringAt_PostFix)));
-        //Log.Message("DateReadoutStringAt");
         harmony.Patch(AccessTools.Method(typeof(GenDate), nameof(GenDate.DateReadoutStringAt)), null,
             new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(DateReadoutStringAt_PostFix)));
 
-        //Log.Message("RandomViolenceDamageType");
         harmony.Patch(AccessTools.Method(typeof(HealthUtility), nameof(HealthUtility.RandomViolenceDamageType)),
             null, new HarmonyMethod(typeof(RemoveModernStuffHarmony),
                 nameof(RandomPermanentInjuryDamageTypePostfix)));
 
-        //foreach (Type in typeof(ThingSetMaker).AllSubclassesNonAbstract())
-        //{
-        //    harmony.Patch(original: AccessTools.Method(type: type, name: "Generate", parameters: new[] { typeof(ThingSetMakerParams) }), prefix: new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(ItemCollectionGeneratorGeneratePrefix)), postfix: null);
-        //}
-        //Log.Message("ThingSetMaker");
         harmony.Patch(
             AccessTools.Method(typeof(ThingSetMaker), nameof(ThingSetMaker.Generate), [typeof(ThingSetMakerParams)]),
             new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(ItemCollectionGeneratorGeneratePrefix)));
@@ -69,7 +58,6 @@ public static class RemoveModernStuffHarmony
         var mis = AgeInjuryUtilityNamesHandler();
         if (mis.Any())
         {
-            //Log.Message("..." + mis.Count() + " AgeInjuryUtility types found. Attempting address to harmony...");
             foreach (var mi in mis)
             {
                 harmony.Patch(mi,
@@ -79,18 +67,14 @@ public static class RemoveModernStuffHarmony
             }
         }
 
-        //Log.Message("GeneratePawn");
         harmony.Patch(
             AccessTools.Method(typeof(PawnGenerator), nameof(PawnGenerator.GeneratePawn),
                 [typeof(PawnGenerationRequest)]), null,
             new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(PostGenerateCleanup)));
-        //Log.Message("AddToTradeables");
         harmony.Patch(AccessTools.Method(typeof(TradeDeal), "AddToTradeables"),
             new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(PostCacheTradeables)));
-        //Log.Message("TryGiveSolidBioTo");
         harmony.Patch(AccessTools.Method(typeof(PawnBioAndNameGenerator), "TryGiveSolidBioTo"),
             new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(TryGiveSolidBioTo_PreFix)));
-        //Log.Message("CanGenerate");
         harmony.Patch(AccessTools.Method(typeof(ThingSetMakerUtility), nameof(ThingSetMakerUtility.CanGenerate)),
             null, new HarmonyMethod(typeof(RemoveModernStuffHarmony), nameof(ThingSetCleaner)));
     }
@@ -145,7 +129,6 @@ public static class RemoveModernStuffHarmony
 
     private static IEnumerable<MethodInfo> AgeInjuryUtilityNamesHandler()
     {
-        //Log.Message("Looking for AgeInjuryUtility...");
         return from assembly in AppDomain.CurrentDomain.GetAssemblies()
             from type in assembly.GetTypes()
             from method in type.GetMethods(BindingFlags.NonPublic | BindingFlags.Static |
@@ -159,7 +142,6 @@ public static class RemoveModernStuffHarmony
         if (__result == DamageDefOf.Bullet)
         {
             __result = DamageDefOf.Scratch;
-            //Log.Message("Hello from RandomOldInjuryDamageTypePostfix.\nI heard you don't like Gunshot, so I fixed it.");
         }
     }
 

@@ -22,45 +22,12 @@ public static class BackstoryHandler
             return;
         }
 
-        //DebugString.AppendLine("BackstoryDef Removal List");
-        //StringBuilder listOfBackstoriesToRemove = new StringBuilder();
         var incompatibleStories = GetIncompatibleBackstories();
         var backstoriesToRemove =
             DefDatabase<BackstoryDef>.AllDefs.Where(def => incompatibleStories.Contains(def.defName));
 
         RemoveModernStuff.RemoveStuffFromDatabase(typeof(DefDatabase<BackstoryDef>), backstoriesToRemove);
     }
-
-    //public static void ListIncompatibleBackstories()
-    //{
-    //    var listOfBackstoriesToRemove = new StringBuilder();
-    //    foreach (var bsy in BackstoryDatabase.allBackstories)
-    //    
-    //        var bs = bsy.Value;
-    //        var bsTitle = bs.title.ToLowerInvariant();
-    //        var bsDesc = bs.baseDesc.ToLowerInvariant();
-    //        string[] filteredWords =
-    //        {
-    //            "world", "planet", "vat", "robot", "organ",
-    //            "universe", "research", "midworld", "space", "galaxy", "star system",
-    //            "genetic", "communications", "gun", "ceti", "tech", "machine",
-    //            "addiction", "starship", "pilot", "coma", "napalm", "imperial"
-    //        };
-    //        foreach (var subString in filteredWords)
-    //        {
-    //            if (!(bsTitle + " " + bsDesc).Contains(subString))
-    //            {
-    //                continue;
-    //            }
-
-    //            listOfBackstoriesToRemove.AppendLine(bsy.Key);
-    //            break;
-    //        }
-    //    }
-
-    //    Log.Message(listOfBackstoriesToRemove.ToString());
-    //}
-
 
     private static IEnumerable<string> GetIncompatibleBackstories()
     {
@@ -83,12 +50,9 @@ public static class BackstoryHandler
     private static string RemoveNumbers(string s)
     {
         var result = new StringBuilder();
-        foreach (var value in s)
+        foreach (var value in s.Where(char.IsLetter))
         {
-            if (char.IsLetter(value))
-            {
-                result.Append(value);
-            }
+            result.Append(value);
         }
 
         return result.ToString();

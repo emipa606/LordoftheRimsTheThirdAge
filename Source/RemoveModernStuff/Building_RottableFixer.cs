@@ -19,14 +19,11 @@ public class Building_RottableFixer : Building_Storage, IStoreSettingsParent
         curStorageSettings = new StorageSettings();
         curStorageSettings.CopyFrom(def.building.fixedStorageSettings);
         foreach (var thingDef in DefDatabase<ThingDef>.AllDefs.Where(x =>
-                     x.HasComp(typeof(CompRottable)) || def == TTADefOf.LotR_SaltBarrel &&
-                     (x.thingCategories?.Contains(TTADefOf.LotR_MeatRawSalted) ??
-                      false)))
+                     (x.HasComp(typeof(CompRottable)) || def == TTADefOf.LotR_SaltBarrel &&
+                         (x.thingCategories?.Contains(TTADefOf.LotR_MeatRawSalted) ??
+                          false)) && !curStorageSettings.filter.Allows(x)))
         {
-            if (!curStorageSettings.filter.Allows(thingDef))
-            {
-                curStorageSettings.filter.SetAllow(thingDef, true);
-            }
+            curStorageSettings.filter.SetAllow(thingDef, true);
         }
     }
 

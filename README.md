@@ -1,6 +1,6 @@
 # [Lord of the Rims - The Third Age (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2242416385)
 
-![Image](https://i.imgur.com/buuPQel.png)
+![Image](https://img.litet.net/logos/Info.png)
 
 Update of erdelf and Jecrells mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=1400245220
@@ -11,9 +11,9 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=1400245220
 - ~~Added support for Combat Extended~~ No longer updated
 - Added support for [Simple FX: Smoke](https://steamcommunity.com/sharedfiles/filedetails/?id=2574489704)
 
-![Image](https://i.imgur.com/pufA0kM.png)
+![Image](https://img.litet.net/logos/Notice.png)
 	
-![Image](https://i.imgur.com/Z4GOv8H.png)
+![Image](https://img.litet.net/logos/OriginalDescription.png)
 
 # Removes all items, incidents, and technology that go beyond Medieval.
 Adds and rebalances new content to make a more interesting Medieval playthrough.
@@ -49,13 +49,13 @@ Join the Lord of the Rims channel to discuss the mod.
 ~~https://discord.gg/jcMf4am~~ *not for support*
 
 
-![Image](https://i.imgur.com/PwoNOj4.png)
+![Image](https://img.litet.net/logos/ReportingIssues.png)
 
 
 
 -  See if the the error persists if you just have this mod and its requirements active.
 -  If not, try adding your other mods until it happens again.
--  Post your error-log using the [Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404) or the standalone [Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404) and command Ctrl+F12
+-  Always post your log using the [Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404)
 -  For best support, please use the Discord-channel for error-reporting.
 -  Do not report errors by making a discussion-thread, I get no notification of that.
 -  If you have the solution for a problem, please post it to the GitHub repository.
@@ -63,4 +63,4 @@ Join the Lord of the Rims channel to discuss the mod.
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/LordoftheRimsTheThirdAge?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2242416385) | tags:  medieval,  rebalance
+[![Image](https://img.shields.io/github/v/release/emipa606/LordoftheRimsTheThirdAge?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2242416385) | medieval, rebalance

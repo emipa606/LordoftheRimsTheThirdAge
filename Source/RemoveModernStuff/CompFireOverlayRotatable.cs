@@ -9,7 +9,7 @@ namespace RimWorld;
 public class CompFireOverlayRotatable : ThingComp
 {
     // This need to be readonly, otherwise the game will complain about the thread it's being loaded.
-    private static readonly GraphicRotatable FireGraphic = new GraphicRotatable(new GraphicRequest(null,
+    private static readonly GraphicRotatable FireGraphic = new(new GraphicRequest(null,
         "Things/Special/Fire",
         ShaderDatabase.TransparentPostLight,
         Vector2.one, Color.white, Color.white,
@@ -40,31 +40,8 @@ public class CompFireOverlayRotatable : ThingComp
         {
             def = thing.def;
         }
-
-
-        //LoadGraphics();
     }
 
-
-    /*
-    public void LoadGraphics()
-    {
-        try
-        {
-            GraphicRequest gr = new GraphicRequest(null,
-                "Things/Special/Fire",
-                ShaderDatabase.TransparentPostLight,
-                Vector2.one,
-                Color.white,
-                Color.white, null, 0, null);
-            FireGraphic = new GraphicRotatable(gr);
-        }
-        catch (Exception e)
-        {
-            Log.Message($"TTA: CompFire caught exception {e}.");
-        }
-    }
-*/
     public override void PostDraw()
     {
         try

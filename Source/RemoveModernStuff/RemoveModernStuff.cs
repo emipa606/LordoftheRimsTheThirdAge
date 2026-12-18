@@ -17,7 +17,7 @@ public static class RemoveModernStuff
 {
     public static readonly TechLevel MaxTechlevel = TechLevel.Medieval;
     private static int removedDefs;
-    private static readonly StringBuilder DebugString = new StringBuilder();
+    private static readonly StringBuilder DebugString = new();
 
     public static readonly IEnumerable<HediffDef> hediffs;
     public static readonly IEnumerable<ThingDef> things;
@@ -41,7 +41,7 @@ public static class RemoveModernStuff
             DefDatabase<ResearchProjectDef>.AllDefs.Where(rpd => rpd.techLevel > MaxTechlevel);
         things = new HashSet<ThingDef>(DefDatabase<ThingDef>.AllDefs.Where(td =>
             td.techLevel > MaxTechlevel ||
-            (td.researchPrerequisites?.Any(rpd => projects.Contains(rpd)) ?? false) || new[]
+            (td.researchPrerequisites?.Any(projects.Contains) ?? false) || new[]
             {
                 "Gun_Revolver", "VanometricPowerCell", "PsychicEmanator", "InfiniteChemreactor", "Joywire",
                 "Painstopper"
@@ -53,12 +53,9 @@ public static class RemoveModernStuff
         foreach (var thing in from thing in things where thing.tradeTags != null select thing)
         {
             var tags = thing.tradeTags.ToArray();
-            foreach (var tag in tags)
+            foreach (var tag in tags.Where(tag => tag.StartsWith("CE_AutoEnableCrafting")))
             {
-                if (tag.StartsWith("CE_AutoEnableCrafting"))
-                {
-                    thing.tradeTags.Remove(tag);
-                }
+                thing.tradeTags.Remove(tag);
             }
         }
 
@@ -66,7 +63,7 @@ public static class RemoveModernStuff
             rd.products.Any(tcc => things.Contains(tcc.thingDef)) ||
             rd.AllRecipeUsers.All(td => things.Contains(td)) ||
             projects.Contains(rd.researchPrerequisite)).Cast<Def>().ToList();
-        recipeDefsToRemove?.RemoveAll(x =>
+        recipeDefsToRemove.RemoveAll(x =>
             x.defName is "ExtractMetalFromSlag" or "SmeltWeapon" or "DestroyWeapon" or "OfferingOfPlants_Meagre"
                 or "OfferingOfPlants_Decent" or "OfferingOfPlants_Sizable" or "OfferingOfPlants_Worthy"
                 or "OfferingOfPlants_Impressive" or "OfferingOfMeat_Meagre" or "OfferingOfMeat_Decent"
@@ -94,7 +91,8 @@ public static class RemoveModernStuff
                 }
 
                 def.scenario.RemovePart(sp);
-                DebugString.AppendLine($"- {sp.Label} {((ThingDef)getThingInfo?.GetValue(sp)).label} from {def.label}");
+                DebugString.AppendLine(
+                    $"- {sp.Label} {((ThingDef)getThingInfo?.GetValue(sp))?.label} from {def.label}");
             }
         }
 
@@ -123,7 +121,7 @@ public static class RemoveModernStuff
                         var thingListTraverse = Traverse.Create(md).Field("thingDefs");
                         var thingList = thingListTraverse.GetValue<List<ThingDef>>();
                         var removeList = thingList.FindAll(things.Contains);
-                        removeList?.ForEach(x =>
+                        removeList.ForEach(x =>
                             DebugString.AppendLine($"- {x.label} from {tkd.label}'s StockGenerator_MultiDef"));
                         thingList.RemoveAll(things.Contains);
 
@@ -202,11 +200,6 @@ public static class RemoveModernStuff
         RemoveStuffFromDatabase(typeof(DefDatabase<RaidStrategyDef>),
             DefDatabase<RaidStrategyDef>.AllDefs
                 .Where(rs => typeof(ScenPart_ThingCount).IsAssignableFrom(rs.workerClass)));
-
-        //            ItemCollectionGeneratorUtility.allGeneratableItems.RemoveAll(match: things.Contains);
-        //
-        //            foreach (Type in typeof(ItemCollectionGenerator_Standard).AllSubclassesNonAbstract())
-        //                type.GetMethod(name: "Reset")?.Invoke(obj: null, parameters: null);
 
         DebugString.AppendLine("ThingDef Removal List");
         RemoveStuffFromDatabase(typeof(DefDatabase<ThingDef>), things.ToArray());

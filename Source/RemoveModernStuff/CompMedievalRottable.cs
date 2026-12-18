@@ -52,7 +52,6 @@ public class CompMedievalRottable : CompRottable
                 factor = 15f;
             }
 
-            //num2 = building_Refrigerator.CurrentTemp;
             break;
         }
 
@@ -163,7 +162,7 @@ public class CompMedievalRottable : CompRottable
         var newThing = (ThingWithComps)ThingMaker.MakeThing(ThingDef.Named($"{curDefName}Salted"));
         newThing.stackCount = count;
         newThing.HitPoints =
-            Mathf.RoundToInt(curHP / meat.GetStatValue(StatDefOf.MaxHitPoints) * newThing.MaxHitPoints); // curHP;
+            Mathf.RoundToInt(curHP / meat.GetStatValue(StatDefOf.MaxHitPoints) * newThing.MaxHitPoints);
         GenPlace.TryPlaceThing(newThing, curPosition, curMap, ThingPlaceMode.Direct);
     }
 
